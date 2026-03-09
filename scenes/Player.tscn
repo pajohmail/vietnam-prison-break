@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c0player0001"]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/player.png" id="2_player"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 11.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="GunPivot" type="Node2D" parent="."]
+
+[node name="BulletSpawn" type="Marker2D" parent="GunPivot"]
+position = Vector2(20, 0)
+
+[node name="Camera2D" type="Camera2D" parent="."]
